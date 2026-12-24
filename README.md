@@ -6,7 +6,26 @@
 
 A native Swift 6 macOS AI desktop super-assistant inspired by Skydive — combining a floating Dynamic Island, full-screen click-through overlay annotations, ScreenCaptureKit live frame streaming, Accessibility-assisted computer use, real-time bidirectional voice, and risk-tiered guardrails.
 
-> **分支说明**：本分支（`macos/yuanshu-v2`）为全新重构的纯原生 macOS 版，采用 **MIT 协议开源**。历史 Windows V0.8.0（.NET / WPF）代码完整归档保留在 `main` 分支。
+> **开源协议**：采用 [MIT License](LICENSE) 开源。当前默认展示原生 macOS 版（`macos/yuanshu-v2` 分支）；历史 Windows V0.8.0（.NET / WPF）代码完整归档保留在 `main` 分支。
+
+---
+
+## 界面预览
+
+### 顶部灵动岛 + 实时操控与虚拟 AI 光标
+执行电脑任务时，顶部刘海下常驻轻巧灵动岛，屏幕上以全屏透明鼠标穿透层实时标出点击目标、虚拟光标与当前意图，随时按 **`Esc` 或移动鼠标** 即可瞬间刹停接管：
+
+![元枢 macOS 灵动岛与实时执行界面](assets/screenshots/hero-execute.png)
+
+### 自动画框指路 & 高风险操作拦截
+无需手动切换模式：询问按钮位置时自动在屏幕上画框指箭头（不动鼠标）；遇到发送消息、删除文件、付款、密码等高风险动作时强制暂停等待确认：
+
+![自动指路与高风险保护确认](assets/screenshots/guide-and-guardrails.png)
+
+### 原生 macOS 设置页（Keychain 加密存 Key + 权限引导）
+支持 Claude / Google Gemini / OpenAI / 阿里云千问 / DeepSeek，内置连接测试、实时语音配置与开机自启开关：
+
+<p align="center"><img src="assets/screenshots/settings.png" width="460" alt="元枢 macOS 设置页"></p>
 
 ---
 
@@ -41,8 +60,8 @@ A native Swift 6 macOS AI desktop super-assistant inspired by Skydive — combin
 ## 快速开始
 
 ```bash
-# 1. 克隆仓库并切换到 macOS 分支
-git clone -b macos/yuanshu-v2 https://github.com/JasonYang-GJ/yuanshu.git
+# 1. 克隆仓库
+git clone https://github.com/JasonYang-GJ/yuanshu.git
 cd yuanshu
 
 # 2. 运行全部单元测试（当前 76/76 通过）

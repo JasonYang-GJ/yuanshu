@@ -11,3 +11,4 @@ DerivedData/
 *.log
 *.png
 !assets/branding/yuanshu-icon.png
+!assets/screenshots/*.png
