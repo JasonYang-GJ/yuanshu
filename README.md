@@ -1,107 +1,84 @@
 <p align="center"><img src="assets/branding/yuanshu-icon.png" width="104" alt="元枢图标"></p>
 
-# 元枢 Yuanshu
+# 元枢 Yuanshu (macOS Edition)
 
-**Windows 本机 AI 学习与操作助手：用中文交流，理解你授权查看的窗口，执行可核对的多步软件任务。**
+**原生 macOS (Apple Silicon) Skydive 风格 AI 桌面超级助手：实时看屏对话、屏幕画框指路、可控电脑操作与即时人工接管。**
 
-A Windows desktop AI assistant for Chinese conversation, local window understanding, and explicitly authorized desktop actions.
+A native Swift 6 macOS AI desktop super-assistant inspired by Skydive — combining a floating Dynamic Island, full-screen click-through overlay annotations, ScreenCaptureKit live frame streaming, Accessibility-assisted computer use, real-time bidirectional voice, and risk-tiered guardrails.
 
-元枢把文字/语音聊天、单窗口理解、应用与网站启动、受控搜索、多步软件操作和授权项目中的编程任务放在一个桌面入口。没有可靠控件接口的软件也可尝试经确认的识图点击；具体能力与实测范围见下文。
+> **分支说明**：本分支（`macos/yuanshu-v2`）为全新重构的纯原生 macOS 版，采用 **MIT 协议开源**。历史 Windows V0.8.0（.NET / WPF）代码完整归档保留在 `main` 分支。
 
-本仓库以元枢为主产品，灵动岛源码已纳入 `src/Yuanshu.Island`，作为内置功能统一构建、安装和更新。2026-11-08 仓库名称由拼写错误的 `yuansu` 更正为 `yuanshu`；这是仓库改名，不改变产品安装身份。
+---
 
-**元枢与超级灵动岛现统一在本仓库维护。** 灵动岛的当前代码见 [内置组件](src/Yuanshu.Island)，完整产品见 [统一构建指南](docs/UNIFIED_PRODUCT_BUILD.md)。旧独立仓库不再作为开发入口；后续开发和问题反馈统一到这里，无需再克隆或安装两个项目。历史保留与旧仓库处理状态见 [仓库合并说明](docs/GITHUB_REPOSITORY_MERGE.md)。
+## 核心特性
 
-**当前状态：V0.8.0 内置灵动岛合并候选。最近冻结版仍为 V0.6.0；历史真实指针问答及正式分发门禁不会因本次合并自动通过。源码公开不等于正式签名版发布。**
+- **原生轻量化（Swift 6 + AppKit / SwiftUI）**：无 Electron、无重型运行时，编译快、常驻顶部刘海下方，支持 `Option + Space` 全局一键呼出并自动归还焦点。
+- **全自动意图识别（无手动模式切换）**：只需自然开口说话或打字：
+  - 聊屏幕内容/问答 → 直接语音或文字秒回；
+  - 问“某个按钮/设置在哪里” → 在透明鼠标穿透 Overlay 上画呼吸发光框与指向箭头，**不动真实鼠标**；
+  - 让它“帮我打开/操作/搜索/记录” → 直接操控键鼠完成任务，并实时显示虚拟 AI 光标与意图气泡。
+- **实时双向语音对话**：内置原生 `AVAudioEngine` + WebSocket 客户端，支持 **Gemini Live** 与 **OpenAI Realtime**，支持边看屏幕边聊、实时音频波形显示、随时插话打断与语音直接下达桌面任务。
+- **高速混合 Computer Use**：
+  - `ScreenCaptureKit`（`SCStream`）持续帧缓冲 + 多显示器自动跟随 + 内存 JPEG 压缩（画面永不落盘）；
+  - 原生 **Anthropic Claude Computer Use**（带 Prompt Caching）+ 统一兼容 **Google Gemini / OpenAI / 阿里云千问 / DeepSeek**；
+  - 结合 macOS `AXUIElement` 控件树感知 + 本地快路径（应用中文别名直启、直开网页、剪贴板读写、快捷指令），减少无效看图步数。
+- **分级安全护栏 & 瞬间人工接管**：
+  - 点击、输入、滚动、导航等低风险步骤自动流畅连跑；
+  - 发送消息/邮件、删除文件、付款下单、密码/安全设置等高风险步骤**强制暂停等待可见确认**；
+  - 执行途中**按 `Esc` 或物理移动鼠标**立刻刹停并交还控制权。
+- **隐私安全**：所有 API Key 仅存在本机 **macOS Keychain**，屏幕截图仅驻留内存、不写磁盘、不进日志。
 
-本机完整合并、统一安装升级与真实入口验收已完成，见 [0.8.0 合并验收](docs/UNIFIED_PRODUCT_ACCEPTANCE.md)。
+---
 
-后续 R10 已修复语音及记事本入口问题并更新本机，真实千问连续问答、停止、记事本操作、真人问答播报及“你好元枢”待命唤醒通过，见 [真人与真实模型验收](docs/UNIFIED_PRODUCT_REAL_USAGE.md)。
+## 环境要求
 
-2026-10-22 本机候选进一步修复主动打开即语音，以及“打开桌面上的软件”误走文档流程。自动麦克风、三个软件的真实文字打开及真人口述原句打开通过；具体结果和任意软件内操作的边界见 [本次修复与验收](docs/STARTUP_VOICE_AND_DESKTOP_APPLICATION_FIX.md)。
+- Apple Silicon Mac（`arm64`），macOS 14.0 及以上
+- Apple Command Line Tools（Swift 6）或 Xcode
+- 任一支持的模型 API Key（例如免费的 [Google AI Studio Gemini API Key](https://aistudio.google.com/apikey)、Anthropic Claude、OpenAI 或阿里云千问）
 
-2026-11-05 本机候选已接入通用多步软件操作与单窗口识图点击。普通控件路径有 Excel、计算器、Word 等分层实测；视觉路径已在无标准子控件、目标位置变化的合成窗口中完成真实模型与鼠标点击验证。视觉步骤逐次确认，真人语音触发与第三方软件的视觉任务仍未完成验收，不能视为任意软件全自动兼容。详见 [通用任务](docs/GENERAL_DESKTOP_TASKS.md) 与 [视觉任务](docs/VISUAL_DESKTOP_TASKS.md)。
+---
 
-[功能与限制](#能做什么) · [开发指南](docs/DEVELOPMENT.md) · [产品事实](PRODUCT.md) · [技术架构](ARCHITECTURE.md) · [路线图](ROADMAP.md) · [公开范围与权利说明](docs/PUBLIC_SOURCE_STATUS.md)
+## 快速开始
 
-## 能做什么
+```bash
+# 1. 克隆仓库并切换到 macOS 分支
+git clone -b macos/yuanshu-v2 https://github.com/JasonYang-GJ/yuanshu.git
+cd yuanshu
 
-| 功能 | 实际用途 | 状态与条件 |
-| --- | --- | --- |
-| 中文连续对话 | 继续上一个话题、补充问题、切换新话题 | 已实现；需自行配置 DeepSeek 或千问 |
-| 本机语音识别与朗读 | 用中文提问、听取回答、朗读时插话 | 已实现；需麦克风及单独准备的语音模型 |
-| 打开应用和网站 | 打开唯一识别的已安装应用、校验后的 HTTPS 网站 | 已实现；一次明确指令只授权一次动作 |
-| 受控搜索 | 在可靠识别的搜索框或地址搜索栏填写并提交查询 | 已实现；无法唯一识别控件时拒绝执行 |
-| 单窗口理解 | 读取当前授权窗口的文字和可访问控件，提供中文帮助 | 已实现；本机 OCR，不把窗口图片上传给模型 |
-| 通用软件任务 | 在指定窗口内连续填写、选择、调用按钮并核对结果 | 已实现；普通步骤受任务范围约束，敏感或不确定写入另行确认 |
-| 看图操作 | 通过当前窗口图片定位目标并执行有限操作 | 已实现；图片发送需独立许可，冻结视觉模型，每步显示目标框并确认；真实验证目前覆盖合成窗口点击 |
-| 编程任务 | 在授权的 Git 项目中调用本机 Codex，记录修改与测试结果 | 已实现；需本机 Codex，保留项目和文件权限边界 |
-| 可控本机记忆 | 手动管理事实、偏好、项目备注和决定 | 已实现；加密保存，选择并预览确认后才用于一次聊天 |
-| 内置灵动岛 | 语音与任务状态、媒体和音量提示、位置设置 | 与元枢统一入口、托盘、安装和退出；保留原岛设置 |
-| 停止与恢复 | 取消后台工作，拒绝迟到结果；重启后保留会话状态 | 已实现；不自动重放未完成的危险操作 |
-| 指针区域提问 | 指向文字 → 本机识别 → 完整预览 → 再确认发送纯文本 | 修复候选已实现，真实 OCR/模型闭环仍待验收 |
+# 2. 运行全部单元测试（当前 76/76 通过）
+./scripts/test-mac.sh
 
-例如，你可以尝试“打开记事本”“继续解释刚才的问题”，或将目标软件放到前台后说“在当前窗口看图点击某个按钮”；查看窗口、打开文件或执行编程任务时，软件会要求对应的可见确认。实际可操作范围取决于控件可靠性、画面稳定性和对应授权。
+# 3. 编译并正式安装到 /Applications/元枢.app 并启动
+./scripts/install-mac.sh
+```
 
-普通聊天与编程任务分别配置：切换聊天模型不会替你切换编程代理，也不会扩大文件或电脑操作权限。普通聊天的 Codex 适配器当前有意停用，编程功能仍使用独立 Codex 连接器。
+> **开发自签名提示**：如本机无苹果开发者证书，每次重新编译会变更 ad-hoc 签名并可能导致系统权限失效。可先运行一次 `./scripts/create-signing-cert.sh` 在本机创建本地代码签名证书，后续更新重装即可保留权限。
 
-## 数据与操作边界
+首次启动后，在自动弹出的设置窗口中：
+1. 选择模型服务商并填入 API Key（点击「测试连接」验证）；
+2. 在「系统设置 → 隐私与安全性」中授予 **屏幕录制**、**辅助功能** 和 **麦克风** 权限；
+3. 按 `Option + 空格` 打字，或点击顶部胶囊右侧的麦克风图标直接开口使用。
 
-- 只查看本次明确授权的单个窗口，不进行全桌面截图；窗口图像和音频不作为运行日志保存。
-- 云端普通聊天会发送相应文字；记忆和指针识别文字有单独的出站预览与确认。API 调用费用由使用者自己的服务账号承担。
-- 视觉桌面任务在本次明确许可后，把绑定窗口的临时图片发送给当前支持视觉的模型；确认中展示模型和目的地，不静默改换路由。图片不持久化。
-- 主动打开元枢会在可见助手就绪后开始语音；已有暂停实例再次被主动打开也会开始语音。后台、自启、管理、设置和安装结束入口不开麦，`--paused` 可明确暂停启动。关闭到托盘可能继续已开启的待命；需要停止时使用停止功能或真正退出程序。本次启动修复的交付与验证状态见 [修复记录](docs/STARTUP_VOICE_AND_DESKTOP_APPLICATION_FIX.md)。
-- API 密钥通过 Windows 当前用户加密保护，不放进源码、普通设置或数据库正文。
-- 不提供任意鼠标移动、任意点击、密码输入、支付、删除、账号安全设置修改或无人监督的远程控制。
-- 手机端、云同步、实时视频理解和复杂多代理产品能力仍不属于当前已实现范围。
+---
 
-## 开发运行
+## 项目结构
 
-需要 Windows x64、Git，以及符合 [global.json](global.json) 的 .NET SDK（当前锁定 10.0.400，允许同功能带补丁更新）。窗口、语音和桌面界面验收需要可交互的 Windows 会话。
+```text
+.
+├── Sources/
+│   ├── YuanshuCore/           # 核心引擎（无 UI 依赖，可独立单测）
+│   │   ├── Agent/             # 动作模型、Claude/OpenAI 兼容规划、快捷命令、分级护栏、主循环
+│   │   ├── System/            # ScreenCaptureKit 捕获、CGEvent 键鼠、AX 控件树、接管监听、Keychain
+│   │   └── Voice/             # AVAudioEngine 采音播报、VAD/防回声、Gemini Live / OpenAI Realtime
+│   └── YuanshuApp/            # macOS 原生界面（灵动岛 NSPanel、透明 Overlay、设置窗、菜单栏）
+├── Tests/YuanshuCoreTests/    # 76 项核心单元测试
+├── scripts/                   # build-mac.sh / test-mac.sh / run-mac.sh / install-mac.sh / create-signing-cert.sh
+├── assets/branding/           # 应用图标素材
+└── docs/MACOS_ARCHITECTURE.md # macOS 架构说明
+```
 
-    git clone https://github.com/JasonYang-GJ/yuanshu.git yuanshu
-    cd yuanshu
-    dotnet restore ScreenGuide.slnx --locked-mode --disable-parallel
-    dotnet build ScreenGuide.slnx -c Release --no-restore --maxcpucount:1
+---
 
-上面的命令用于 C# 开发检查。完整产品使用 `pwsh -File scripts/build-yuanshu.ps1`，会从本仓库构建全部组件并输出一个安装包，详见 [统一构建与更新](docs/UNIFIED_PRODUCT_BUILD.md)。在设置中配置自己的聊天服务；不要把密钥写入仓库。语音模型未捆绑，缺少模型时不能使用离线语音识别。编程任务需要另行准备本机 Codex 和项目授权。
+## 开源许可
 
-当前没有面向普通用户正式发布的签名安装包，不应直接将历史内部候选安装到重要环境。
-
-## 怎样工作
-
-**文字 / 语音 / 可见确认 → Windows 界面 → 本机会话与任务中枢 → 对应能力**
-
-后台分别连接普通聊天模型、本机窗口识别、低风险操作和授权项目中的编程任务，统一管理状态；每项能力仍执行自己的权限校验。
-
-主要技术：**C# / .NET 10、WPF、Rust / Tauri、React、Windows UI Automation、Windows Graphics Capture、SQLite、DPAPI、Sherpa-ONNX**。主界面、后台与内置岛采用分开的进程；一个产品管理它们的安装和生命周期，权限执行仍在 Host。
-
-## 验证状态
-
-2026-11-05 视觉候选的现有完整构建记录为 **3,871 项 C#、167 项前端、71 项 Rust 测试通过**，另有 Clippy 与 26 项安装合同检查通过；同包隔离安装、本机数据保留升级与安装版识图点击验证通过。2026-11-08 的 GitHub 更新仅同步这些已实现源码与对应证据，不将历史测试描述为本次新跑，不发布新的安装包。已验证与未覆盖范围见 [视觉任务验收](docs/VISUAL_DESKTOP_TASKS.md)。
-
-2026-10-19 的 0.8.0 R10 合并候选完整构建记录：**2,260 项 C#、154 项前端、67 项 Rust 测试通过**，另有严格 Clippy 与 23 项安装合同检查通过。2026-10-20 上传准备逐项复核了该构建的 598 个源文件，内容与验收清单完全一致；这些数字来自已有原始报告，不是本次 GitHub 上传新跑出的 CI 结果。见 [合并验收](docs/UNIFIED_PRODUCT_ACCEPTANCE.md) 和 [真人与真实模型验收](docs/UNIFIED_PRODUCT_REAL_USAGE.md)。
-
-这些结果不替代真实指针 OCR 与模型回答验收。详细依据和限制见 [Gate4C 修复记录](docs/V0.7.0_GATE4C_REPAIR.md)；历史冻结版本见 [基线目录](docs/baselines/)。私人测试记录和本机数据库不进入公开仓库。
-
-## 项目导航
-
-| 目录 / 文件 | 内容 |
-| --- | --- |
-| src/ | 产品源码：桌面界面、后台、模型、语音、视觉、存储与任务 |
-| [src/Yuanshu.Island/](src/Yuanshu.Island/) | 内置灵动岛的 React / Tauri / Rust 源码与测试 |
-| tests/ | 自动化测试、假模型与桌面测试工具 |
-| prompts/runtime/ | 受版本与哈希校验的运行提示词 |
-| tools/、scripts/ | 集成验收、回滚验证与构建工具 |
-| distribution/、installer/ | 第三方材料、历史分发合同与安装定义 |
-| [PRODUCT.md](PRODUCT.md) | 已实现能力和已知缺口 |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | 当前技术结构 |
-| [ROADMAP.md](ROADMAP.md) | 后续计划，不能当成已实现能力 |
-
-真实指针问答、签名与对外分发仍按各自门禁验收。灵动岛已纳入本产品；更多模型和手机方向按实际需求另行排期。
-
-## 源码公开与许可
-
-仓库现用于公开展示与技术审阅，**尚未选择项目级开源许可证**，不应标称为 MIT / Apache 开源项目。GitHub 平台允许的查看与 fork 按平台条款处理；其他使用、修改和分发许可需另行确认。第三方组件保留各自的 LICENSE / NOTICE。
-
-历史冻结材料中的“仅专有编译产品、不公开源码”记录反映当时的发布决策；2026-09-14 所有者已另行授权公开本仓源码。该授权没有重写旧版本合同，也没有放行签名安装包、模型捆绑或商业分发。见 [公开范围与权利说明](docs/PUBLIC_SOURCE_STATUS.md)。
+本项目采用 [MIT License](LICENSE) 开源，欢迎自由使用、修改与二次开发。
